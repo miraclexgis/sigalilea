@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - SIG Gereja</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.datatables.net/1.13.4/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="d-flex" id="wrapper">
+    <div id="sidebar-wrapper">
+        <div class="sidebar-heading"><i class="fas fa-church me-2"></i> SIG GEREJA</div>
+        <div class="list-group list-group-flush">
+            
+            <a href="#" class="list-group-item list-group-item-action active" onclick="showPage('dashboard', this)">
+                <i class="fas fa-tachometer-alt"></i> Dashboard
+            </a>
+
+            <a href="#submenuPastoral" class="list-group-item list-group-item-action dropdown-btn" data-bs-toggle="collapse">
+                <i class="fas fa-hand-holding-heart"></i> Pastoral <i class="fas fa-chevron-down float-end mt-1 small-icon"></i>
+            </a>
+            <div class="collapse submenu" id="submenuPastoral">
+                <a href="#" class="list-group-item list-group-item-action" onclick="showPage('penyerahan', this)">Penyerahan Anak</a>
+                <a href="#" class="list-group-item list-group-item-action" onclick="showPage('baptisan', this)">Baptisan Air</a>
+                <a href="#" class="list-group-item list-group-item-action" onclick="showPage('pernikahan', this)">Pernikahan</a>
+                <a href="#" class="list-group-item list-group-item-action" onclick="showPage('kedukaan', this)">Kedukaan</a>
+            </div>
+
+            <a href="#submenuMaster" class="list-group-item list-group-item-action dropdown-btn" data-bs-toggle="collapse">
+                <i class="fas fa-database"></i> Master Data <i class="fas fa-chevron-down float-end mt-1 small-icon"></i>
+            </a>
+            <div class="collapse submenu show" id="submenuMaster">
+                <a href="#" class="list-group-item list-group-item-action" onclick="showPage('jemaat', this)">Data Jemaat</a>
+                <a href="#" class="list-group-item list-group-item-action" onclick="showPage('jadwal', this)">Jadwal Ibadah</a>
+                <a href="#" class="list-group-item list-group-item-action" onclick="showPage('komsel', this)">Data Komsel</a>
+                <a href="#" class="list-group-item list-group-item-action" onclick="showPage('talenta', this)">Data Talenta</a>
+                <a href="#" class="list-group-item list-group-item-action" onclick="showPage('pelayanan', this)">Daftar Pelayanan</a>
+            </div>
+
+            <a href="#" class="list-group-item list-group-item-action mt-2" onclick="showPage('settings', this)">
+                <i class="fas fa-cogs"></i> Pengaturan
+            </a>
+
+            <a href="#" onclick="logout()" class="list-group-item list-group-item-action mt-3 text-warning">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </div>
+    </div>
+
+    <div id="page-content-wrapper">
+        <nav class="navbar navbar-expand-lg navbar-light bg-white mb-4 static-top shadow-sm px-4">
+            <button class="btn btn-link text-primary" id="menu-toggle"><i class="fas fa-bars fa-lg"></i></button>
+            <h5 class="ms-3 my-0 text-dark fw-bold" id="page-title">Dashboard Overview</h5>
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <span class="me-2 d-none d-lg-inline text-gray-600 small fw-bold">Administrator</span>
+                    <img class="img-profile rounded-circle" src="https://ui-avatars.com/api/?name=Admin&background=4e73df&color=fff" width="35">
+                </li>
+            </ul>
+        </nav>
+
+        <div class="container-fluid fade-in px-4">
+            
+            <div id="view-dashboard" class="view-section">
+                <div class="row">
+                    <div class="col-xl-3 col-md-6 mb-4">
+                        <div class="card border-left-primary h-100 py-2 shadow-sm">
+                            <div class="card-body">
+                                <div class="row no-gutters align-items-center">
+                                    <div class="col mr-2">
+                                        <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">Total Jemaat</div>
+                                        <div class="h5 mb-0 font-weight-bold text-gray-800" id="val-jemaat">0</div>
+                                    </div>
+                                    <div class="col-auto"><i class="fas fa-users fa-2x text-gray-300"></i></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-md-6 mb-4">
+                        <div class="card border-left-success h-100 py-2 shadow-sm">
+                            <div class="card-body">
+                                <div class="row no-gutters align-items-center">
+                                    <div class="col mr-2">
+                                        <div class="text-xs font-weight-bold text-success text-uppercase mb-1">Hadir Minggu Ini</div>
+                                        <div class="h5 mb-0 font-weight-bold text-gray-800" id="val-hadir">0</div>
+                                    </div>
+                                    <div class="col-auto"><i class="fas fa-check-circle fa-2x text-gray-300"></i></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-md-6 mb-4">
+                        <div class="card border-left-warning h-100 py-2 shadow-sm">
+                            <div class="card-body">
+                                <div class="row no-gutters align-items-center">
+                                    <div class="col mr-2">
+                                        <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">HUT Bulan Ini</div>
+                                        <div class="h5 mb-0 font-weight-bold text-gray-800" id="val-hut">0</div>
+                                    </div>
+                                    <div class="col-auto"><i class="fas fa-birthday-cake fa-2x text-gray-300"></i></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card shadow mb-4">
+                    <div class="card-header py-3"><h6 class="m-0 font-weight-bold text-primary">Statistik Kehadiran</h6></div>
+                    <div class="card-body"><canvas id="myAreaChart" style="height: 300px; width: 100%;"></canvas></div>
+                </div>
+            </div>
+
+            <div id="view-jemaat" class="view-section" style="display: none;">
+                <div class="card shadow mb-4">
+                    <div class="card-header py-3 d-flex justify-content-between align-items-center">
+                        <h6 class="m-0 font-weight-bold text-primary">Data Master Jemaat</h6>
+                        <button class="btn btn-primary btn-sm" onclick="aksiTambah('jemaat')"><i class="fas fa-plus"></i> Tambah</button>
+                    </div>
+                    <div class="card-body">
+                        <table class="table table-striped table-hover dataTable" width="100%">
+                            <thead class="table-light"><tr><th>ID</th><th>Nama Lengkap</th><th>Alamat</th><th>No. HP</th><th>Aksi</th></tr></thead>
+                            <tbody id="tbody-jemaat"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="view-jadwal" class="view-section" style="display: none;">
+                <div class="card shadow mb-4">
+                    <div class="card-header py-3 d-flex justify-content-between align-items-center">
+                        <h6 class="m-0 font-weight-bold text-primary">Jadwal Ibadah</h6>
+                        <button class="btn btn-primary btn-sm" onclick="aksiTambah('jadwal')"><i class="fas fa-plus"></i> Tambah</button>
+                    </div>
+                    <div class="card-body">
+                        <table class="table table-bordered table-hover dataTable" width="100%">
+                            <thead class="table-light"><tr><th>Hari</th><th>Jam</th><th>Ibadah</th><th>Lokasi</th><th>Aksi</th></tr></thead>
+                            <tbody id="tbody-jadwal"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="view-komsel" class="view-section" style="display: none;">
+                <div class="card shadow mb-4">
+                    <div class="card-header py-3 d-flex justify-content-between align-items-center">
+                        <h6 class="m-0 font-weight-bold text-primary">Data Komsel</h6>
+                        <button class="btn btn-primary btn-sm" onclick="aksiTambah('komsel')"><i class="fas fa-plus"></i> Tambah</button>
+                    </div>
+                    <div class="card-body">
+                        <table class="table table-bordered dataTable" width="100%">
+                            <thead class="table-light"><tr><th>Nama Komsel</th><th>Ketua</th><th>Wilayah</th><th>Aksi</th></tr></thead>
+                            <tbody id="tbody-komsel"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="view-talenta" class="view-section" style="display: none;">
+                <div class="card shadow mb-4">
+                    <div class="card-header py-3 d-flex justify-content-between align-items-center">
+                        <h6 class="m-0 font-weight-bold text-primary">Data Talenta</h6>
+                        <button class="btn btn-primary btn-sm" onclick="aksiTambah('talenta')"><i class="fas fa-plus"></i> Tambah</button>
+                    </div>
+                    <div class="card-body">
+                        <table class="table table-bordered dataTable" width="100%">
+                            <thead class="table-light"><tr><th>Bidang</th><th>Keterangan</th><th>Aksi</th></tr></thead>
+                            <tbody id="tbody-talenta"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="view-pelayanan" class="view-section" style="display: none;">
+                <div class="card shadow mb-4">
+                    <div class="card-header py-3 d-flex justify-content-between align-items-center">
+                        <h6 class="m-0 font-weight-bold text-primary">Daftar Pelayanan</h6>
+                        <button class="btn btn-primary btn-sm" onclick="aksiTambah('pelayanan')"><i class="fas fa-plus"></i> Tambah</button>
+                    </div>
+                    <div class="card-body">
+                        <table class="table table-bordered dataTable" width="100%">
+                            <thead class="table-light"><tr><th>Pelayanan</th><th>Deskripsi</th><th>Aksi</th></tr></thead>
+                            <tbody id="tbody-pelayanan"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="view-penyerahan" class="view-section" style="display: none;">
+                <div class="card shadow mb-4">
+                    <div class="card-header py-3 d-flex justify-content-between align-items-center">
+                        <h6 class="m-0 font-weight-bold text-primary">Pelayanan Penyerahan Anak</h6>
+                        <button class="btn btn-primary btn-sm" onclick="aksiTambah('penyerahan')"><i class="fas fa-plus"></i> Daftar Baru</button>
+                    </div>
+                    <div class="card-body">
+                        <table class="table table-bordered dataTable" width="100%">
+                            <thead class="table-light"><tr><th>Tanggal</th><th>Nama Anak</th><th>Orang Tua</th><th>Aksi</th></tr></thead>
+                            <tbody id="tbody-penyerahan"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="view-baptisan" class="view-section" style="display: none;">
+                <div class="card shadow mb-4">
+                    <div class="card-header py-3 d-flex justify-content-between align-items-center">
+                        <h6 class="m-0 font-weight-bold text-primary">Pelayanan Baptisan Air</h6>
+                        <button class="btn btn-primary btn-sm" onclick="aksiTambah('baptisan')"><i class="fas fa-plus"></i> Daftar Baru</button>
+                    </div>
+                    <div class="card-body">
+                        <table class="table table-bordered dataTable" width="100%">
+                            <thead class="table-light"><tr><th>Tanggal Baptis</th><th>Nama Lengkap</th><th>Jenis Kelamin</th><th>Aksi</th></tr></thead>
+                            <tbody id="tbody-baptisan"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="view-pernikahan" class="view-section" style="display: none;">
+                <div class="card shadow mb-4">
+                    <div class="card-header py-3 d-flex justify-content-between align-items-center">
+                        <h6 class="m-0 font-weight-bold text-primary">Pelayanan Pernikahan</h6>
+                        <button class="btn btn-primary btn-sm" onclick="aksiTambah('pernikahan')"><i class="fas fa-plus"></i> Daftar Baru</button>
+                    </div>
+                    <div class="card-body">
+                        <table class="table table-bordered dataTable" width="100%">
+                            <thead class="table-light"><tr><th>Tanggal Nikah</th><th>Mempelai Pria</th><th>Mempelai Wanita</th><th>Aksi</th></tr></thead>
+                            <tbody id="tbody-pernikahan"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="view-kedukaan" class="view-section" style="display: none;">
+                <div class="card shadow mb-4">
+                    <div class="card-header py-3 d-flex justify-content-between align-items-center">
+                        <h6 class="m-0 font-weight-bold text-primary">Pelayanan Kedukaan</h6>
+                        <button class="btn btn-primary btn-sm" onclick="aksiTambah('kedukaan')"><i class="fas fa-plus"></i> Input Baru</button>
+                    </div>
+                    <div class="card-body">
+                        <table class="table table-bordered dataTable" width="100%">
+                            <thead class="table-light"><tr><th>Tanggal Meninggal</th><th>Nama Almarhum/ah</th><th>Tempat Makam</th><th>Aksi</th></tr></thead>
+                            <tbody id="tbody-kedukaan"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="view-settings" class="view-section" style="display: none;">
+                <div class="card shadow mb-4">
+                    <div class="card-header py-3"><h6 class="m-0 font-weight-bold text-primary">Pengaturan Profil Gereja</h6></div>
+                    <div class="card-body">
+                        <form><div class="mb-3"><label>Nama Gereja</label><input type="text" class="form-control" value="Gereja ABC"></div><button type="button" class="btn btn-primary" onclick="Swal.fire('Disimpan','Data berhasil diupdate','success')">Simpan</button></form>
+                    </div>
+                </div>
+            </div>
+
+            <div id="view-generic" class="view-section" style="display: none;">
+                <div class="text-center mt-5"><h4 class="text-gray-600">Fitur Sedang Dikembangkan</h4></div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.5.1.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.4/js/dataTables.bootstrap5.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="js/script.js"></script>
+
+</body>
+</html>
